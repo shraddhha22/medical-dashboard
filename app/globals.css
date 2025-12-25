@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+
+  /* Custom focus ring */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  /* Page container */
+  .page-container {
+    @apply min-h-screen w-full;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-xl shadow-md;
+  }
+
+  /* Form styles */
+  .form-group {
+    @apply space-y-1;
+  }
+
+  /* Link styles */
+  .link {
+    @apply text-primary-600 hover:text-primary-700 transition-colors;
+  }
+}
+
+/* Custom utility styles */
+@layer utilities {
+  /* Hide scrollbar but allow scrolling */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animation utilities */
+  .animate-in {
+    animation: animateIn 0.2s ease-out forwards;
+  }
+
+  .slide-in-from-right {
+    --tw-translate-x: 1rem;
+    transform: translateX(var(--tw-translate-x));
+  }
+
+  .zoom-in-95 {
+    --tw-scale: 0.95;
+    transform: scale(var(--tw-scale));
+  }
+
+  @keyframes animateIn {
+    from {
+      opacity: 0;
+      transform: translateX(var(--tw-translate-x, 0)) scale(var(--tw-scale, 1));
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full hover:bg-gray-400;
+}
+
+/* File preview styles */
+.file-preview {
+  @apply relative overflow-hidden rounded-lg bg-gray-100;
+}
+
+.file-preview img {
+  @apply w-full h-full object-cover;
+}
+
+/* PDF icon placeholder */
+.pdf-icon {
+  @apply w-full h-full flex items-center justify-center bg-red-50;
+}
